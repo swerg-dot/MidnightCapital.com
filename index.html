@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My Static Site</title>
+  <title>My Static Site</title>
 </head>
 <body>
 
 <h2>Login</h2>
 
 <form id="loginForm">
-    <input type="text" id="username" placeholder="Username" />
-    <button type="submit">Login</button>
+  <input type="text" id="username" placeholder="Username" />
+  <button type="submit">Login</button>
 </form>
 
 <button onclick="getProfile()">Get Profile</button>
@@ -20,33 +20,34 @@
 let token = "";
 
 document.getElementById("loginForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    const username = document.getElementById("username").value;
+  const username = document.getElementById("username").value;
 
-    const res = await fetch("/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username })
-    });
+  const res = await fetch("/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username })
+  });
 
-    const data = await res.json();
-    token = data.accessToken;
+  const data = await res.json();
+  token = data.accessToken;
 
-    document.getElementById("output").innerText = "Logged in!\nToken stored.";
+  document.getElementById("output").innerText = "Logged in!\nToken stored.";
 });
 
 async function getProfile() {
-    const res = await fetch("/profile", {
-        headers: {
-            "Authorization": "Bearer " + token
-        }
-    });
+  const res = await fetch("/profile", {
+    headers: {
+      "Authorization": "Bearer " + token
+    }
+  });
 
-    const data = await res.json();
-    document.getElementById("output").innerText = JSON.stringify(data, null, 2);
+  const data = await res.json();
+  document.getElementById("output").innerText = JSON.stringify(data, null, 2);
 }
 </script>
 
 </body>
 </html>
+
